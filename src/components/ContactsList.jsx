@@ -1,12 +1,40 @@
-import React from "react";
+import React, { useState } from "react";
 import ContactItem from "./ContactItem";
 
-function ContactsList({ contacts, deleteHandler }) {
+import styles from "./ContactsList.module.css";
+import SearchBox from "./SearchBox";
+
+function ContactsList({ contacts, setContacts, deleteHandler }) {
+  const [search, setSearch] = useState([]);
+  const [newContacts, setNewContact] = useState(contacts);
+
+  const searchHandler = () => {
+    if (search) {
+      const lowerSearch = search.toLowerCase();
+      const newContact = contacts.filter(
+        (contact) =>
+          contact.name.toLowerCase().includes(lowerSearch) ||
+          contact.lastName.toLowerCase().includes(lowerSearch) ||
+          contact.email.toLowerCase().includes(lowerSearch) ||
+          contact.phone.includes(lowerSearch),
+      );
+      setContacts(newContact);
+    } else {
+      setContacts(newContacts);
+    }
+  };
   return (
-    <div>
-      <h3>Contacts List</h3>
+    <div className={styles.container}>
+      <div className={styles.header}>
+        <h3>Contacts List</h3>
+        <SearchBox
+          search={search}
+          setSearch={setSearch}
+          searchHandler={searchHandler}
+        />
+      </div>
       {contacts.length ? (
-        <ul>
+        <ul className={styles.contact}>
           {contacts.map((contact) => (
             <ContactItem
               key={contact.id}
@@ -16,7 +44,7 @@ function ContactsList({ contacts, deleteHandler }) {
           ))}
         </ul>
       ) : (
-        <p>No Contacts Yet</p>
+        <p className={styles.message}>No Contacts Yet</p>
       )}
     </div>
   );

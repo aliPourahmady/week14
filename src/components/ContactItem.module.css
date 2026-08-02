@@ -1,0 +1,40 @@
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.2);
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(2px);
+  box-shadow: inset 0 0 8px 1px rgba(255, 255, 255, 0.2);
+  color: grey;
+  padding: 10px 20px;
+  margin: 15px;
+  border-radius: 10px;
+}
+.item p {
+  flex-basis: 0;
+  flex-grow: 1;
+}
+.item span {
+  display: flex;
+  font-size: 1.3rem;
+  text-align: center;
+  margin-right: 10px;
+  background-color: white;
+  width: 35px;
+  height: 35px;
+  line-height: 35px;
+  border-radius: 50%;
+}
+.item button {
+  width: 35px;
+  height: 35px;
+  background-color: #fff;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.1s ease-in-out;
+}
+.item button:hover {
+  font-size: 1.5rem;
+}

@@ -1,0 +1,32 @@
+.container{
+    width: 100%;
+    margin-bottom: 100px;
+}
+.container h2{
+    text-align: right;
+}
+.header{
+    display: flex;
+    justify-content: space-between;
+}
+.container h3{
+    color: blue;
+    font-size: 1.5rem;
+}
+.contacts{
+    border: 2px solid whitesmoke;
+    list-style: none;
+    padding: 5px;
+    border-radius: 15px;
+}
+.message{
+    background-color: whitesmoke;
+    height: 100px;
+    line-height: 100px;
+    text-align: center;
+    margin-top: 20px;
+    border-radius: 20px;
+    font-size: 1.2rem;
+    color: gray;
+    font-weight: 500;
+}

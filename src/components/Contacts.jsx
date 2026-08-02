@@ -11,6 +11,7 @@ function Contacts() {
   const [contact, setContact] = useState({
     id: "",
     name: "",
+    lastName: "",
     email: "",
     phone: "",
   });
@@ -30,7 +31,7 @@ function Contacts() {
       return;
     }
     setAlert("");
-    const newContact = { ...contacts, id: uuidv4() };
+    const newContact = { ...contact, id: uuidv4() };
     setContacts((contacts) => [...contacts, newContact]);
     setContact({
       name: "",
@@ -57,15 +58,18 @@ function Contacts() {
               value={contact[input.name]}
               onChange={changeHandler}
             />
-            {/* <span>{input.errorMessage}</span> */}
           </>
         ))}
         <button onClick={addHandler}>Add Contact</button>
       </div>
-        <div>
-          <p>{alert}</p>
-        </div>
-        <ContactsList contacts={contacts} deleteHandler={deleteHandler} />
+      <div>
+        <p>{alert}</p>
+      </div>
+      <ContactsList
+        contacts={contacts}
+        setContacts={setContacts}
+        deleteHandler={deleteHandler}
+      />
     </div>
   );
 }
