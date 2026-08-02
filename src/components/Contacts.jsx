@@ -5,8 +5,16 @@ import { v4 as uuidv4 } from "uuid";
 import styles from "./Contacts.module.css";
 import ContactsList from "./ContactsList";
 
+const localContacts = () => {
+  const stored = localStorage.getItem("contacts");
+  return stored ? JSON.parse(stored) : [];
+};
+
+const saveContacts = (contacts) => {
+  localStorage.setItem("contacts", JSON.stringify(contacts));
+};
 function Contacts() {
-  const [contacts, setContacts] = useState([]);
+  const [contacts, setContacts] = useState(localContacts);
   const [alert, setAlert] = useState("");
   const [contact, setContact] = useState({
     id: "",
@@ -32,7 +40,9 @@ function Contacts() {
     }
     setAlert("");
     const newContact = { ...contact, id: uuidv4() };
-    setContacts((contacts) => [...contacts, newContact]);
+    const updateContacts = [...contacts, newContact];
+    setContacts(updateContacts);
+    saveContacts(updateContacts);
     setContact({
       name: "",
       lastName: "",
@@ -41,8 +51,16 @@ function Contacts() {
     });
   };
   const deleteHandler = (id) => {
-    const newContact = contacts.filter((contact) => contact.id !== id);
-    setContact(newContact);
+    const newContacts = contacts.filter((contact) => contact.id !== id);
+    setContacts(newContacts);
+    saveContacts(newContacts);
+  };
+  const editHandler = (updateContact) => {
+    const newContact = contacts.map((contact) =>
+      contact.id === updateContact.id ? updateContact : contact,
+    );
+    setContacts(newContact);
+    saveContacts(newContact);
   };
 
   return (
@@ -69,6 +87,7 @@ function Contacts() {
         contacts={contacts}
         setContacts={setContacts}
         deleteHandler={deleteHandler}
+        editHandler={editHandler}
       />
     </div>
   );

@@ -15,12 +15,11 @@
   flex-basis: 0;
   flex-grow: 1;
 }
-.item span {
+.item span:first-child {
   display: flex;
   font-size: 1.3rem;
   text-align: center;
   margin-right: 10px;
-  background-color: white;
   width: 35px;
   height: 35px;
   line-height: 35px;

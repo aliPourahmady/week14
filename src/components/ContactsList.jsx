@@ -4,7 +4,7 @@ import ContactItem from "./ContactItem";
 import styles from "./ContactsList.module.css";
 import SearchBox from "./SearchBox";
 
-function ContactsList({ contacts, setContacts, deleteHandler }) {
+function ContactsList({ contacts, setContacts, deleteHandler, editHandler }) {
   const [search, setSearch] = useState([]);
   const [newContacts, setNewContact] = useState(contacts);
 
@@ -40,6 +40,7 @@ function ContactsList({ contacts, setContacts, deleteHandler }) {
               key={contact.id}
               data={contact}
               deleteHandler={deleteHandler}
+              editHandler={editHandler}
             />
           ))}
         </ul>
