@@ -4,7 +4,15 @@ import ContactItem from "./ContactItem";
 import styles from "./ContactsList.module.css";
 import SearchBox from "./SearchBox";
 
-function ContactsList({ contacts, setContacts, deleteHandler, editHandler }) {
+function ContactsList({
+  contacts,
+  setContacts,
+  deleteHandler,
+  editHandler,
+  selected,
+  selecteHandler,
+  deleteSelectedHandler,
+}) {
   const [search, setSearch] = useState([]);
   const [newContacts, setNewContact] = useState(contacts);
 
@@ -33,6 +41,15 @@ function ContactsList({ contacts, setContacts, deleteHandler, editHandler }) {
           searchHandler={searchHandler}
         />
       </div>
+      <div>
+        <button
+          onClick={deleteSelectedHandler}
+          disabled={selected.length === 0}
+          className={styles.deleteBtn}
+        >
+          delete Selected ({selected.length})
+        </button>
+      </div>
       {contacts.length ? (
         <ul className={styles.contact}>
           {contacts.map((contact) => (
@@ -41,6 +58,8 @@ function ContactsList({ contacts, setContacts, deleteHandler, editHandler }) {
               data={contact}
               deleteHandler={deleteHandler}
               editHandler={editHandler}
+              selected={selected}
+              selecteHandler={selecteHandler}
             />
           ))}
         </ul>

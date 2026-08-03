@@ -9,10 +9,14 @@ import { FaRegTrashAlt } from "react-icons/fa";
 import { FaRegEdit } from "react-icons/fa";
 
 function ContactItem({
-  data: { id, name, lastName, email, phone },
+  data,
   deleteHandler,
   editHandler,
+  selected,
+  selecteHandler,
 }) {
+  const { id, name, lastName, email, phone } = data;
+
   return (
     <li className={styles.item}>
       <p>
@@ -43,10 +47,19 @@ function ContactItem({
         </button>
       </p>
       <p>
-        <button>
+        <button
+          onClick={() => {
+            editHandler(data);
+          }}
+        >
           <FaRegEdit />
         </button>
       </p>
+      <input
+        type="checkbox"
+        checked={selected.includes(id)}
+        onChange={() => selecteHandler(id)}
+      />
     </li>
   );
 }
