@@ -75,6 +75,7 @@ function Contacts() {
     });
     setIsEditing(true);
     setEditId(contactData.id);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
   const changeHandler = (e) => {
     const name = e.target.name;
@@ -164,7 +165,9 @@ function Contacts() {
               onChange={changeHandler}
             />
             {error[input.name] && (
-              <span key={index} className={styles.error}>{error[input.name]}</span>
+              <span key={index} className={styles.error}>
+                {error[input.name]}
+              </span>
             )}
           </>
         ))}
@@ -176,6 +179,7 @@ function Contacts() {
       <div>
         <span>{alert}</span>
       </div>
+
       <ContactsList
         contacts={contacts}
         setContacts={setContacts}

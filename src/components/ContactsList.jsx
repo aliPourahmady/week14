@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import ContactItem from "./ContactItem";
+import Modal from "./Modal";
 
 import styles from "./ContactsList.module.css";
 import SearchBox from "./SearchBox";
@@ -15,6 +16,7 @@ function ContactsList({
 }) {
   const [search, setSearch] = useState([]);
   const [newContacts, setNewContact] = useState(contacts);
+  const [selectedModal, setSelectedModal] = useState(false);
 
   const searchHandler = () => {
     if (search) {
@@ -32,41 +34,54 @@ function ContactsList({
     }
   };
   return (
-    <div className={styles.container}>
-      <div className={styles.header}>
-        <h3>Contacts List</h3>
-        <SearchBox
-          search={search}
-          setSearch={setSearch}
-          searchHandler={searchHandler}
-        />
-      </div>
-      <div>
-        <button
-          onClick={deleteSelectedHandler}
-          disabled={selected.length === 0}
-          className={styles.deleteBtn}
+    <>
+      {selectedModal && (
+        <Modal
+          setModalOpen={setSelectedModal}
+          onConfirm={deleteSelectedHandler}
         >
-          delete Selected ({selected.length})
-        </button>
-      </div>
-      {contacts.length ? (
-        <ul className={styles.contact}>
-          {contacts.map((contact) => (
-            <ContactItem
-              key={contact.id}
-              data={contact}
-              deleteHandler={deleteHandler}
-              editHandler={editHandler}
-              selected={selected}
-              selecteHandler={selecteHandler}
-            />
-          ))}
-        </ul>
-      ) : (
-        <p className={styles.message}>No Contacts Yet</p>
+          <h1>Delete selected contacts?</h1>
+          <p>You are about to delete {selected.length} contacts.</p>
+        </Modal>
       )}
-    </div>
+      <div className={styles.container}>
+        <div className={styles.header}>
+          <h3>Contacts List</h3>
+          <SearchBox
+            search={search}
+            setSearch={setSearch}
+            searchHandler={searchHandler}
+          />
+        </div>
+        <div>
+          <button
+            onClick={() => {
+              setSelectedModal(true);
+            }}
+            disabled={selected.length === 0}
+            className={styles.deleteBtn}
+          >
+            delete Selected ({selected.length})
+          </button>
+        </div>
+        {contacts.length ? (
+          <ul className={styles.contact}>
+            {contacts.map((contact) => (
+              <ContactItem
+                key={contact.id}
+                data={contact}
+                deleteHandler={deleteHandler}
+                editHandler={editHandler}
+                selected={selected}
+                selecteHandler={selecteHandler}
+              />
+            ))}
+          </ul>
+        ) : (
+          <p className={styles.message}>No Contacts Yet</p>
+        )}
+      </div>
+    </>
   );
 }
 
