@@ -1,20 +1,15 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import inputs from "../const/input";
 import { v4 as uuidv4 } from "uuid";
 
 import styles from "./Contacts.module.css";
 import ContactsList from "./ContactsList";
 
-const localContacts = () => {
-  const stored = localStorage.getItem("contacts");
-  return stored ? JSON.parse(stored) : [];
-};
-
-const saveContacts = (contacts) => {
-  localStorage.setItem("contacts", JSON.stringify(contacts));
-};
 function Contacts() {
-  const [contacts, setContacts] = useState(localContacts);
+  const [contacts, setContacts] = useState(() => {
+    const stored = localStorage.getItem("contacts");
+    return stored ? JSON.parse(stored) : [];
+  });
   const [alert, setAlert] = useState("");
   const [isEditing, setIsEditing] = useState(false);
   const [editId, setEditId] = useState(null);
@@ -27,6 +22,10 @@ function Contacts() {
     email: "",
     phone: "",
   });
+
+  useEffect(() => {
+    localStorage.setItem("contacts", JSON.stringify(contacts));
+  }, [contacts]);
 
   const validateData = (contactData) => {
     const newErrors = {};
@@ -98,13 +97,11 @@ function Contacts() {
       );
 
       setContacts(updateContacts);
-      saveContacts(updateContacts);
       AlertTimeOut("Edit user Successfull");
     } else {
       const newContact = { ...contact, id: uuidv4() };
       const updateContacts = [...contacts, newContact];
       setContacts(updateContacts);
-      saveContacts(updateContacts);
       AlertTimeOut("Add user Successfull");
     }
     setContact({
@@ -132,7 +129,6 @@ function Contacts() {
   const deleteHandler = (id) => {
     const newContacts = contacts.filter((contact) => contact.id !== id);
     setContacts(newContacts);
-    saveContacts(newContacts);
     AlertTimeOut("contact delete successfully");
   };
   const selecteHandler = (id) => {
@@ -147,7 +143,6 @@ function Contacts() {
     }
     const remainingContact = contacts.filter((c) => !selected.includes(c.id));
     setContacts(remainingContact);
-    saveContacts(remainingContact);
     setSelected([]);
   };
 

@@ -78,7 +78,7 @@ function ContactsList({
             ))}
           </ul>
         ) : (
-          <p className={styles.message}>No Contacts Yet</p>
+          <p className={styles.message}>No Contacts Found</p>
         )}
       </div>
     </>
