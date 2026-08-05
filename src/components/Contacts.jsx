@@ -137,10 +137,7 @@ function Contacts() {
     );
   };
   const deleteSelectedHandler = () => {
-    if (!selected.length) {
-      AlertTimeOut("No contacts selected to delete.");
-      return;
-    }
+
     const remainingContact = contacts.filter((c) => !selected.includes(c.id));
     setContacts(remainingContact);
     setSelected([]);
@@ -167,17 +164,16 @@ function Contacts() {
           </>
         ))}
         <button onClick={addHandler}>
-          {isEditing ? "Update Contact" : "AddContact"}
+          {isEditing ? "Update Contact" : "Add Contact"}
         </button>
         {isEditing && <button onClick={cancelEditing}>Cancel</button>}
       </div>
-      <div>
-        <span>{alert}</span>
+      <div className={styles.alert}>
+        {alert && <span>{alert}</span>}
       </div>
 
       <ContactsList
         contacts={contacts}
-        setContacts={setContacts}
         deleteHandler={deleteHandler}
         editHandler={editHandler}
         selected={selected}

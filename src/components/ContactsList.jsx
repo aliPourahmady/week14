@@ -7,7 +7,6 @@ import SearchBox from "./SearchBox";
 
 function ContactsList({
   contacts,
-  setContacts,
   deleteHandler,
   editHandler,
   selected,
@@ -15,7 +14,7 @@ function ContactsList({
   deleteSelectedHandler,
 }) {
   const [search, setSearch] = useState([]);
-  const [newContacts, setNewContact] = useState(contacts);
+  const [newContacts, setNewContacts] = useState(contacts);
   const [selectedModal, setSelectedModal] = useState(false);
 
   const searchHandler = () => {
@@ -28,9 +27,9 @@ function ContactsList({
           contact.email.toLowerCase().includes(lowerSearch) ||
           contact.phone.includes(lowerSearch),
       );
-      setContacts(newContact);
+      setNewContacts(newContact);
     } else {
-      setContacts(newContacts);
+      setNewContacts(contacts);
     }
   };
   return (
@@ -47,26 +46,27 @@ function ContactsList({
       <div className={styles.container}>
         <div className={styles.header}>
           <h3>Contacts List</h3>
-          <SearchBox
-            search={search}
-            setSearch={setSearch}
-            searchHandler={searchHandler}
-          />
+          <div>
+            <SearchBox
+              search={search}
+              setSearch={setSearch}
+              searchHandler={searchHandler}
+            />
+            <div className={styles.selected}>
+              <button
+                onClick={() => {
+                  setSelectedModal(true);
+                }}
+                disabled={selected.length === 0}
+              >
+                delete Selected ({selected.length})
+              </button>
+            </div>
+          </div>
         </div>
-        <div>
-          <button
-            onClick={() => {
-              setSelectedModal(true);
-            }}
-            disabled={selected.length === 0}
-            className={styles.deleteBtn}
-          >
-            delete Selected ({selected.length})
-          </button>
-        </div>
-        {contacts.length ? (
+        {newContacts.length ? (
           <ul className={styles.contact}>
-            {contacts.map((contact) => (
+            {newContacts.map((contact) => (
               <ContactItem
                 key={contact.id}
                 data={contact}
