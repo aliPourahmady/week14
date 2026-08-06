@@ -8,7 +8,7 @@ function SearchBox({ search, setSearch, searchHandler }) {
     <div className={styles.search}>
       <input
         type="text"
-        placeholder="Search"
+        placeholder="Search Contact"
         value={search}
         onChange={(e) => setSearch(e.target.value.toLowerCase().trim())}
       />

@@ -6,11 +6,11 @@ function Modal({ children, setModalOpen, onConfirm }) {
   return (
     <div className={styles.container}>
       <div className={styles.modal}>
-        <div>{children}</div>
-        <div>
+        <div className={styles.children}>{children}</div>
+        <div className={styles.btn}>
           <button
             onClick={() => {
-              onConfirm()
+              onConfirm();
               setModalOpen(false);
             }}
           >

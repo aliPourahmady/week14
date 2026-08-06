@@ -137,7 +137,6 @@ function Contacts() {
     );
   };
   const deleteSelectedHandler = () => {
-
     const remainingContact = contacts.filter((c) => !selected.includes(c.id));
     setContacts(remainingContact);
     setSelected([]);
@@ -147,7 +146,8 @@ function Contacts() {
     <div className={styles.container}>
       <div className={styles.form}>
         {inputs.map((input, index) => (
-          <>
+          <div className={styles.inputs}>
+            {/* // <> */}
             <input
               type={input.type}
               key={index}
@@ -161,19 +161,19 @@ function Contacts() {
                 {error[input.name]}
               </span>
             )}
-          </>
+            {/* </> */}
+          </div>
         ))}
         <button onClick={addHandler}>
           {isEditing ? "Update Contact" : "Add Contact"}
         </button>
         {isEditing && <button onClick={cancelEditing}>Cancel</button>}
       </div>
-      <div className={styles.alert}>
-        {alert && <span>{alert}</span>}
-      </div>
+      <div className={styles.alert}>{alert && <span>{alert}</span>}</div>
 
       <ContactsList
         contacts={contacts}
+        setContacts={setContacts}
         deleteHandler={deleteHandler}
         editHandler={editHandler}
         selected={selected}

@@ -7,6 +7,7 @@ import SearchBox from "./SearchBox";
 
 function ContactsList({
   contacts,
+  setContacts,
   deleteHandler,
   editHandler,
   selected,
@@ -27,9 +28,9 @@ function ContactsList({
           contact.email.toLowerCase().includes(lowerSearch) ||
           contact.phone.includes(lowerSearch),
       );
-      setNewContacts(newContact);
+      setContacts(newContact);
     } else {
-      setNewContacts(contacts);
+      setContacts(newContacts);
     }
   };
   return (
@@ -44,29 +45,29 @@ function ContactsList({
         </Modal>
       )}
       <div className={styles.container}>
+        <h3>Contacts List</h3>
         <div className={styles.header}>
-          <h3>Contacts List</h3>
+          <div className={styles.selected}>
+            <button
+              onClick={() => {
+                setSelectedModal(true);
+              }}
+              disabled={selected.length === 0}
+            >
+              delete Selected ({selected.length})
+            </button>
+          </div>
           <div>
             <SearchBox
               search={search}
               setSearch={setSearch}
               searchHandler={searchHandler}
             />
-            <div className={styles.selected}>
-              <button
-                onClick={() => {
-                  setSelectedModal(true);
-                }}
-                disabled={selected.length === 0}
-              >
-                delete Selected ({selected.length})
-              </button>
-            </div>
           </div>
         </div>
-        {newContacts.length ? (
+        {contacts.length ? (
           <ul className={styles.contact}>
-            {newContacts.map((contact) => (
+            {contacts.map((contact) => (
               <ContactItem
                 key={contact.id}
                 data={contact}
