@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import ContactItem from "./ContactItem";
 import Modal from "./Modal";
 
@@ -15,22 +15,26 @@ function ContactsList({
   deleteSelectedHandler,
 }) {
   const [search, setSearch] = useState([]);
-  const [newContacts, setNewContacts] = useState(contacts);
+  const [filterContacts, setFilterContacts] = useState(contacts);
   const [selectedModal, setSelectedModal] = useState(false);
+
+  useEffect(() => {
+    setContacts(filterContacts);
+  }, [search]);
 
   const searchHandler = () => {
     if (search) {
       const lowerSearch = search.toLowerCase();
-      const newContact = contacts.filter(
+      const filtered = filterContacts.filter(
         (contact) =>
           contact.name.toLowerCase().includes(lowerSearch) ||
           contact.lastName.toLowerCase().includes(lowerSearch) ||
           contact.email.toLowerCase().includes(lowerSearch) ||
           contact.phone.includes(lowerSearch),
       );
-      setContacts(newContact);
+      setContacts(filtered);
     } else {
-      setContacts(newContacts);
+      setContacts(filterContacts);
     }
   };
   return (

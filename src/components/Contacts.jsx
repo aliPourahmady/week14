@@ -5,6 +5,8 @@ import { v4 as uuidv4 } from "uuid";
 import styles from "./Contacts.module.css";
 import ContactsList from "./ContactsList";
 
+import { IoMdInformationCircleOutline } from "react-icons/io";
+
 function Contacts() {
   const [contacts, setContacts] = useState(() => {
     const stored = localStorage.getItem("contacts");
@@ -60,9 +62,9 @@ function Contacts() {
     return newErrors;
   };
 
-  const AlertTimeOut = (message) => {
+  const alertTimeOut = (message) => {
     setAlert(message);
-    setTimeout(() => setAlert(""), 3000);
+    setTimeout(() => setAlert(""), 2000);
   };
   const editHandler = (contactData) => {
     setContact({
@@ -87,7 +89,7 @@ function Contacts() {
     if (Object.keys(validationError).length > 0) {
       console.log(validationError);
       setError(validationError);
-      AlertTimeOut("import a valid Data");
+      alertTimeOut("Please fill all  requierd box");
       return;
     }
 
@@ -97,12 +99,12 @@ function Contacts() {
       );
 
       setContacts(updateContacts);
-      AlertTimeOut("Edit user Successfull");
+      alertTimeOut("Edit user Successfull");
     } else {
       const newContact = { ...contact, id: uuidv4() };
       const updateContacts = [...contacts, newContact];
       setContacts(updateContacts);
-      AlertTimeOut("Add user Successfull");
+      alertTimeOut("Add user Successfull");
     }
     setContact({
       name: "",
@@ -124,12 +126,12 @@ function Contacts() {
     setIsEditing(false);
     setEditId(null);
 
-    AlertTimeOut("edit wasnt succesfull");
+    alertTimeOut("edit wasnt succesfull");
   };
   const deleteHandler = (id) => {
     const newContacts = contacts.filter((contact) => contact.id !== id);
     setContacts(newContacts);
-    AlertTimeOut("contact delete successfully");
+    alertTimeOut("contact delete successfully");
   };
   const selecteHandler = (id) => {
     setSelected((c) =>
@@ -169,7 +171,19 @@ function Contacts() {
         </button>
         {isEditing && <button onClick={cancelEditing}>Cancel</button>}
       </div>
-      <div className={styles.alert}>{alert && <span>{alert}</span>}</div>
+      <div className={styles.alerts}>
+        {alert && (
+          <span
+          className={styles.alert}
+            onClick={() => {
+              setAlert("");
+            }}
+          >
+            <IoMdInformationCircleOutline className={styles.icon} />
+            {alert}
+          </span>
+        )}
+      </div>
 
       <ContactsList
         contacts={contacts}

@@ -38,11 +38,9 @@
   color: #f44336;
   font-size: 1rem;
   font-weight: 500;
- 
-  padding: 10px;
-  text-align: left ;
-  
 
+  padding: 10px;
+  text-align: left;
 }
 
 .form button {
@@ -67,19 +65,41 @@
 
 .alert {
   position: fixed;
-  top: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  top: 10px;
   left: 0;
-  width: 100%;
+  z-index: 2;
   height: 40px;
-  margin: 5px 0 25px;
+  margin: 10px 10px;
+  color: white;
+  padding: 10px;
+  font-weight: 600;
+  border-radius: 10px;
+  background-color: var(--primary);
+  animation: pop 2s forwards;
+}
+.icon{
+  font-size: 1.3rem;
 }
 
-.alert span {
-  color: #f44336;
-  width: 100%;
-  padding: 10px;
-  border-radius: 10px;
-  background-color: white;
+@keyframes pop {
+  0% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(0) scale(1);
+    opacity: 0;
+  }
 }
 
 @media (max-width: 550px) {
@@ -88,6 +108,5 @@
   }
   .form button {
     width: 100%;
-
   }
 }
