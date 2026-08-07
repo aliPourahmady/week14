@@ -89,7 +89,7 @@ function Contacts() {
     if (Object.keys(validationError).length > 0) {
       console.log(validationError);
       setError(validationError);
-      alertTimeOut("Please fill all  requierd box");
+      alertTimeOut("Please fill in all required fields correctly.");
       return;
     }
 
@@ -99,12 +99,12 @@ function Contacts() {
       );
 
       setContacts(updateContacts);
-      alertTimeOut("Edit user Successfull");
+      alertTimeOut("Contact updated successfully.");
     } else {
       const newContact = { ...contact, id: uuidv4() };
       const updateContacts = [...contacts, newContact];
       setContacts(updateContacts);
-      alertTimeOut("Add user Successfull");
+      alertTimeOut("Contact added successfully.");
     }
     setContact({
       name: "",
@@ -126,12 +126,12 @@ function Contacts() {
     setIsEditing(false);
     setEditId(null);
 
-    alertTimeOut("edit wasnt succesfull");
+    alertTimeOut("Edit cancelled.");
   };
   const deleteHandler = (id) => {
     const newContacts = contacts.filter((contact) => contact.id !== id);
     setContacts(newContacts);
-    alertTimeOut("contact delete successfully");
+    alertTimeOut("Contact deleted successfully.");
   };
   const selecteHandler = (id) => {
     setSelected((c) =>
@@ -174,7 +174,7 @@ function Contacts() {
       <div className={styles.alerts}>
         {alert && (
           <span
-          className={styles.alert}
+            className={styles.alert}
             onClick={() => {
               setAlert("");
             }}
