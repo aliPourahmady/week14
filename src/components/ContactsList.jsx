@@ -58,7 +58,7 @@ function ContactsList({
               }}
               disabled={selected.length === 0}
             >
-              delete Selected ({selected.length})
+              Delete selected user ({selected.length})
             </button>
           </div>
           <div>

@@ -49,23 +49,35 @@
   align-items: flex-start;
   transition: all 0.2s ease-in-out;
 }
-button:hover{
+button:hover {
   font-size: 1.4rem;
-  
+}
+.item input[type="checkbox"] {
+  appearance: none;
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+  transition: all 0.1s ease-in;
+}
+.item input[type="checkbox"]:checked {
+  background-color: var(--primary);
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--third-primary);
 }
 
 @keyframes line {
-  0%{
-    
+  0% {
   }
-  
 }
 
 @media (max-width: 768px) {
-  .item{
+  .item {
     flex-wrap: wrap;
   }
-  .item p{
+  .item p {
     display: flex;
     align-items: center;
   }

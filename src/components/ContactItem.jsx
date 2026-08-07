@@ -82,11 +82,12 @@ function ContactItem({
                 <FaRegEdit />
               </button>
             </p>
-        <input
-          type="checkbox"
-          checked={selected.includes(id)}
-          onChange={() => selecteHandler(id)}
-        />
+            <input
+              type="checkbox"
+              checked={selected.includes(id)}
+              onChange={() => selecteHandler(id)}
+            />
+            <span className={styles.checkbox}></span>
           </div>
         </p>
       </li>
