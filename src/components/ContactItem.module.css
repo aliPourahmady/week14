@@ -11,7 +11,8 @@
   border-radius: 10px;
   gap: 20px;
 }
-.item p {
+.item p,
+.item .button {
   display: flex;
   align-items: center;
   flex-basis: 0;

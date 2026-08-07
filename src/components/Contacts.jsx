@@ -148,20 +148,17 @@ function Contacts() {
     <div className={styles.container}>
       <div className={styles.form}>
         {inputs.map((input, index) => (
-          <div className={styles.inputs}>
+          <div className={styles.inputs} key={index}>
             {/* // <> */}
             <input
               type={input.type}
-              key={index}
               placeholder={input.placeholder}
               name={input.name}
               value={contact[input.name]}
               onChange={changeHandler}
             />
             {error[input.name] && (
-              <span key={index} className={styles.error}>
-                {error[input.name]}
-              </span>
+              <span className={styles.error}>{error[input.name]}</span>
             )}
             {/* </> */}
           </div>

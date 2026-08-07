@@ -62,34 +62,32 @@ function ContactItem({
           </span>
           {phone}
         </p>
-        <p>
-          <div className={styles.button}>
-            <p>
-              <button
-                onClick={() => {
-                  setModalOpen(true);
-                }}
-              >
-                <FaRegTrashAlt />
-              </button>
-            </p>
-            <p>
-              <button
-                onClick={() => {
-                  setEditModal(true);
-                }}
-              >
-                <FaRegEdit />
-              </button>
-            </p>
-            <input
-              type="checkbox"
-              checked={selected.includes(id)}
-              onChange={() => selecteHandler(id)}
-            />
-            <span className={styles.checkbox}></span>
-          </div>
-        </p>
+        <div className={styles.button}>
+          <p>
+            <button
+              onClick={() => {
+                setModalOpen(true);
+              }}
+            >
+              <FaRegTrashAlt />
+            </button>
+          </p>
+          <p>
+            <button
+              onClick={() => {
+                setEditModal(true);
+              }}
+            >
+              <FaRegEdit />
+            </button>
+          </p>
+          <input
+            type="checkbox"
+            checked={selected.includes(id)}
+            onChange={() => selecteHandler(id)}
+          />
+          <span className={styles.checkbox}></span>
+        </div>
       </li>
     </>
   );
